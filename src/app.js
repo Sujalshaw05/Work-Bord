@@ -4,6 +4,7 @@ const cors = require("cors");
 
 const userRoutes = require("./routes/user.routes");
 const projectRoutes = require("./routes/project.routes");
+const taskRoutes = require("./routes/task.routes");
 
 const errorHandler = require("./middleware/error.middleware");
 
@@ -26,6 +27,8 @@ app.use("/api/v1/users", userRoutes);
 // Project routes
 app.use("/api/v1/projects", projectRoutes);
 
+// Task routes
+app.use("/api/v1", taskRoutes);
 // 404 handler
 app.use((req, res) => {
     res.status(404).json({
