@@ -1,9 +1,12 @@
+
 const express = require("express");
 const cors = require("cors");
 
+const userRoutes = require("./routes/user.routes");
+const errorHandler = require("./middleware/error.middleware");
+
 const app = express();
 
-// Middleware
 app.use(cors());
 app.use(express.json());
 
@@ -15,6 +18,9 @@ app.get("/api/v1/health", (req, res) => {
     });
 });
 
+// User routes
+app.use("/api/v1/users", userRoutes);
+
 // 404 handler
 app.use((req, res) => {
     res.status(404).json({
@@ -25,5 +31,8 @@ app.use((req, res) => {
         }
     });
 });
+
+// Centralized error handler
+app.use(errorHandler);
 
 module.exports = app;
