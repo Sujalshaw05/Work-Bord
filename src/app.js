@@ -3,6 +3,8 @@ const express = require("express");
 const cors = require("cors");
 
 const userRoutes = require("./routes/user.routes");
+const projectRoutes = require("./routes/project.routes");
+
 const errorHandler = require("./middleware/error.middleware");
 
 const app = express();
@@ -20,6 +22,9 @@ app.get("/api/v1/health", (req, res) => {
 
 // User routes
 app.use("/api/v1/users", userRoutes);
+
+// Project routes
+app.use("/api/v1/projects", projectRoutes);
 
 // 404 handler
 app.use((req, res) => {
